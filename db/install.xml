@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/courserequest/db" VERSION="2021043000" COMMENT="XMLDB file for Moodle local/courserequest"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="courserequest" COMMENT="table to store course requests permanently for plugin local/courserequest">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true" NEXT="fullname"/>
+        <FIELD NAME="fullname" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" PREVIOUS="id" NEXT="shortname"/>
+        <FIELD NAME="shortname" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" PREVIOUS="fullname" NEXT="summary"/>
+        <FIELD NAME="summary" TYPE="text" NOTNULL="false" SEQUENCE="false" PREVIOUS="shortname" NEXT="summaryformat"/>
+        <FIELD NAME="summaryformat" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" PREVIOUS="summary" NEXT="category"/>
+        <FIELD NAME="category" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" PREVIOUS="summaryformat" NEXT="reason"/>
+        <FIELD NAME="reason" TYPE="text" NOTNULL="false" SEQUENCE="false" PREVIOUS="category" NEXT="requester"/>
+        <FIELD NAME="requester" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" PREVIOUS="reason" NEXT="password"/>
+        <FIELD NAME="password" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" PREVIOUS="requester" NEXT="lvnumber"/>
+        <FIELD NAME="lvnumber" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" PREVIOUS="password" NEXT="duplicate"/>
+        <FIELD NAME="duplicate" TYPE="int" LENGTH="4" NOTNULL="false" SEQUENCE="false" PREVIOUS="lvnumber" NEXT="duplicationsemester"/>
+        <FIELD NAME="duplicationsemester" TYPE="char" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="duplicate" NEXT="importstudents"/>
+        <FIELD NAME="importstudents" TYPE="int" LENGTH="4" NOTNULL="false" SEQUENCE="false" PREVIOUS="duplicationsemester" NEXT="importgroups"/>
+        <FIELD NAME="importgroups" TYPE="int" LENGTH="4" NOTNULL="false" SEQUENCE="false" PREVIOUS="importstudents" NEXT="timestamp"/>
+        <FIELD NAME="timestamp" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" PREVIOUS="importgroups"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+  </TABLES>
+</XMLDB>
