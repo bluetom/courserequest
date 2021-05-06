@@ -37,33 +37,55 @@ require_once($CFG->dirroot . '/course/request_form.php');
 
 $approve = optional_param('approve', 0, PARAM_INT);
 $reject = optional_param('reject', 0, PARAM_INT);
+$duplicate = optional_param('duplicate', 0, PARAM_INT);
 
 $baseurl = $CFG->wwwroot . '/local/courserequest/pending.php';
 $context = context_system::instance();
-if (has_capability('moodle/site:approvecourse', $context)) {
-    // Similar to course management capabilities, if user has approve capability in system context
-    // we add the link to the admin menu. Otherwise we check if user has capability anywhere.
-    admin_externalpage_setup('coursespending');
-} else {
-    require_login(null, false);
-    $categories = core_course_category::make_categories_list('moodle/site:approvecourse');
-    if (!$categories) {
-        require_capability('moodle/site:approvecourse', $context);
-    }
-    $PAGE->set_context($context);
-    $PAGE->set_url(new moodle_url('/local/courserequest/pending.php'));
+if (!has_capability('moodle/site:approvecourse', $context)) {
+    die("not allowed");
 }
+require_login(null, false);
+
+$PAGE->set_context($context);
+$PAGE->set_url(new moodle_url('/local/courserequest/pending.php'));
 
 /// Process approval of a course.
 if (!empty($approve) and confirm_sesskey()) {
     /// Load the request.
     $course = new course_request($approve);
+    $courserequestid = $DB->get_field('course_request', 'courserequestid', array('id' => $course->id));
     $courseid = $course->approve();
 
     if ($courseid !== false) {
+        // Get import-values of courserequest and create medcampus-enrol instance in course if needed.
+        $courserequest = $DB->get_record('courserequest', array('id' => $courserequestid),
+            'importstudents, importgroups, lvnumber');
+        if ($courserequest->importstudents) {
+            $moduleinfo = new stdClass();
+            $moduleinfo->modulename = 'medcampusenrol';
+            $moduleinfo->section = 4;
+            $moduleinfo->course = $courseid;
+            $moduleinfo->visible = false;
+            $moduleinfo->name = $courserequest->lvnumber;
+            $moduleinfo->lvtext = "Import MedCampus";
+            $moduleinfo->lvid = 0;
+            $moduleinfo->introeditor['text'] = "";
+            $moduleinfo->introeditor['format'] = 1;
+            $moduleinfo->introeditor['itemid'] = 0;
+            $moduleinfo->importgroups = $courserequest->importgroups;
+            $result = create_module($moduleinfo);
+            $section = $DB->get_record('course_sections', array('course' => $courseid, 'section' => 4));
+            $data = new stdClass();
+            $data->name = "Studierenden-Import";
+            $data->visible = 0;
+            course_update_section($courseid, $section, $data);
+        }
+        $result = $DB->set_field('courserequest', 'actiontaken',
+            get_string('approve'), array('id' => $courserequestid));
         if (has_capability('moodle/course:update', context_course::instance($courseid))) {
+            $returnurl = $baseurl."?sesskey=".sesskey();
             redirect(new moodle_url('/course/edit.php',
-                ['id' => $courseid, 'returnto' => 'url', 'returnurl' => $baseurl]));
+                ['id' => $courseid, 'returnto' => 'url', 'returnurl' => $returnurl]));
         } else {
             redirect(new moodle_url('/course/view.php', ['id' => $courseid]));
         }
@@ -89,8 +111,13 @@ if (!empty($reject)) {
 
     } else if ($data = $rejectform->get_data()) {
 
+        $courserequestid = $DB->get_field('course_request', 'courserequestid', array('id' => $course->id));
+
         /// Reject the request
         $course->reject($data->rejectnotice);
+
+        $result = $DB->set_field('courserequest', 'actiontaken',
+            get_string('reject'), array('id' => $courserequestid));
 
         /// Redirect back to the course listing.
         redirect($baseurl, get_string('courserejected'));
@@ -101,6 +128,22 @@ if (!empty($reject)) {
     $rejectform->display();
     echo $OUTPUT->footer();
     exit;
+}
+
+/// Process duplicate: Goto course duplicate page.
+if (!empty($duplicate)) {
+    // Get the course name to duplicate for.
+    $record = $DB->get_record('course_request', array('id' => $duplicate), 'fullname, courserequestid');
+
+    $result = $DB->set_field('courserequest', 'actiontaken',
+        get_string('duplicate'), array('id' => $record->courserequestid));
+
+    $course = new course_request($duplicate);
+    $course->reject(get_string('rejectduplicate', 'local_courserequest'));
+
+    // Redirect to course duplicate.
+    redirect(new moodle_url('/course/duplicate.php', ['duplicate' => $record->searchitem, 'sesskey' => sesskey()]));
+
 }
 
 /// Print a list of all the pending requests.
@@ -175,14 +218,19 @@ if (empty($pending)) {
             $row[] = "---";
             $row[] = "---";
         }
-        $row[] = html_writer::link(new moodle_url($baseurl, array('approve' => $course->id,
+        $actionlinklist = html_writer::link(new moodle_url($baseurl, array('approve' => $course->id,
             'sesskey' => sesskey())), get_string('approve'),
                 array('target' => '_blank', 'class' => 'btn btn-primary'))." ".
             html_writer::link(new moodle_url($baseurl, array('reject' => $course->id,
                 'sesskey' => sesskey())), get_string('reject'),
                 array('class' => 'btn btn-secondary'));
-
-    /// Add the row to the table.
+        if ($courserequest->duplicate) {
+            $actionlinklist .= " ".html_writer::link(new moodle_url($baseurl, array('duplicate' => $course->id,
+                'sesskey' => sesskey())), get_string('duplicate'),
+                array('class' => 'btn btn-secondary'));
+        }
+        $row[] = $actionlinklist;
+        /// Add the row to the table.
         $table->data[] = $row;
     }
 

@@ -50,3 +50,5 @@ $string['nocourserequestfound'] = 'Keine erweiterten Antragsdaten vorhanden.';
 $string['courserequests'] = 'Archiv Kursanträge';
 $string['backtopending'] = 'Zurück zu den aktuellen Anträgen';
 $string['tocourserequests'] = 'Zum Kursantrags-Archiv';
+$string['duplicate'] = 'Duplikat';
+$string['rejectduplicate'] = 'Es wird ein Duplikat erstellt.';

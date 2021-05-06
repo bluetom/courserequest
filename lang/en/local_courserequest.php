@@ -50,3 +50,5 @@ $string['nocourserequestfound'] = 'No extended course request data found.';
 $string['courserequests'] = 'Course Requests Archive';
 $string['backtopending'] = 'Back to pending Course Requests';
 $string['tocourserequests'] = 'To Course Requests Archive';
+$string['duplicate'] = 'Duplication';
+$string['rejectduplicate'] = 'The course will be copied.';

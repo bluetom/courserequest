@@ -43,7 +43,7 @@ $PAGE->set_url(new moodle_url('/local/courserequest/courserequests.php'));
 /// Print a list of all course requests.
 echo $OUTPUT->header();
 
-$courserequests = $DB->get_records('courserequest');
+$courserequests = $DB->get_records('courserequest', null, 'id DESC', );
 if (empty($courserequests)) {
     echo $OUTPUT->heading(get_string('nocourserequestfound', 'local_courserequest'));
 } else {
@@ -53,6 +53,7 @@ if (empty($courserequests)) {
     $table = new html_table();
     $table->attributes['class'] = 'pendingcourserequests generaltable';
     $table->align = array(
+        'center',
         'center',
         'center',
         'center',
@@ -73,7 +74,8 @@ if (empty($courserequests)) {
         get_string('tableheaderlvnumber', 'local_courserequest'),
         get_string('tableheaderduplicate', 'local_courserequest'),
         get_string('tableheaderimport', 'local_courserequest'),
-        get_string('date')
+        get_string('date'),
+        get_string('action')
     );
 
     foreach ($courserequests as $courserequest) {
@@ -102,6 +104,7 @@ if (empty($courserequests)) {
         $importgroupsstr = $courserequest->importgroups ? get_string('yes') : get_string('no');
         $row[] = format_string(strtoupper($importstudentsstr)." / ".strtoupper($importgroupsstr));
         $row[] = userdate($courserequest->timestamp);
+        $row[] = format_string($courserequest->actiontaken);
 
     /// Add the row to the table.
         $table->data[] = $row;
