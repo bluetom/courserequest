@@ -87,6 +87,7 @@ class courserequest_request_form extends \course_request_form {
         $mform->setType('importgroups', PARAM_INT);
         $mform->addHelpButton('groupimport', 'groupimport', 'local_courserequest');
         $mform->disabledIf('importgroups', 'importstudents', 'notchecked');
+
     }
 
     /**

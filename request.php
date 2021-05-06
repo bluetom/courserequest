@@ -108,6 +108,8 @@ if ($requestform->is_cancelled()){
 $PAGE->navbar->add($strtitle);
 echo $OUTPUT->header();
 echo $OUTPUT->heading($strtitle);
+// Show intro.
+echo $OUTPUT->render_from_template('local_courserequest/intro', null);
 // Show the request form.
 $requestform->display();
 echo $OUTPUT->footer();
