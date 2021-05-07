@@ -55,7 +55,7 @@ $string['rejectduplicate'] = 'The course will be copied.';
 
 $string['intro_intro'] = 'Please ask yourself following questions before you start to fill in this request form:';
 $string['intro_line1q'] = 'Do you like us to create a new (empty) course or shall we copy an existing course?';
-$string['intro_line1a'] = 'If you want a duplicate please click the according option beneath. If you leave the semester field empty we will copy the youngest course.';
+$string['intro_line1a'] = 'If you want a course duplicate please click the according option beneath. If you leave the semester field empty we will copy the youngest course.';
 $string['intro_line2q'] = 'Is this Moodle course part of a seminar managed in MedCampus?';
 $string['intro_line2a'] = 'This so, please fill in the MedCampus-ID of the seminar in the appropriate field beneath (i.e. \'800.000\').';
 $string['intro_line3q'] = 'Do you like us to import the enrolled students from MedCampus in this new Moodle course?';
