@@ -85,19 +85,19 @@ if ($requestform->is_cancelled()){
     $a->user = fullname($USER);
     $subject = get_string('courserequest');
     $message = get_string('courserequestnotifyemail', 'local_courserequest', $a).$link;
-    $touser = $DB->get_record('user', array('id' => 2), '*');
+    $touser = $DB->get_record('user', array('id' => 2));
     $eventdata = new \core\message\message();
     $eventdata->courseid          = SITEID;
-    $eventdata->component         = 'moodle';
-    $eventdata->name              = 'courserequested';
-    $eventdata->userfrom          = $USER;
-    $eventdata->replyto           = $USER;
+    $eventdata->component         = 'local_courserequest';
+    $eventdata->name              = 'courserequest_notification';
+    $eventdata->userfrom          = core_user::get_noreply_user();
+    //$eventdata->replyto           = $USER;
     $eventdata->userto            = $touser;
     $eventdata->subject           = $subject;
-    $eventdata->fullmessage       = '';
+    $eventdata->fullmessage       = $message;
     $eventdata->fullmessageformat = FORMAT_HTML;
     $eventdata->fullmessagehtml   = $message;
-    $eventdata->smallmessage      = '';
+    $eventdata->smallmessage      = $subject;
     $eventdata->notification      = 1;
     message_send($eventdata);
 
