@@ -41,10 +41,12 @@ $duplicate = optional_param('duplicate', 0, PARAM_INT);
 
 $baseurl = $CFG->wwwroot . '/local/courserequest/pending.php';
 $context = context_system::instance();
+
+require_login(null, false);
+
 if (!has_capability('moodle/site:approvecourse', $context)) {
     die("not allowed");
 }
-require_login(null, false);
 
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/courserequest/pending.php'));
