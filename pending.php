@@ -147,7 +147,7 @@ if (!empty($duplicate)) {
     $course->reject(get_string('rejectduplicate', 'local_courserequest'));
 
     // Redirect to course duplicate.
-    redirect(new moodle_url('/course/duplicate.php', ['duplicate' => $record->fullname, 'sesskey' => sesskey()]));
+    redirect(new moodle_url('/search/index.php', ['areaids' => 'core_course-course', 'q' => $record->fullname, 'sesskey' => sesskey()]));
 
 }
 
