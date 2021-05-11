@@ -59,7 +59,8 @@ if ($CFG->lockrequestcategory) {
     $categoryid = array_key_exists($CFG->defaultrequestcategory, $list) ? $CFG->defaultrequestcategory : key($list);
 }
 
-$context = context_coursecat::instance($categoryid ?: $CFG->defaultrequestcategory);
+//$context = context_coursecat::instance($categoryid ?: $CFG->defaultrequestcategory);
+$context = \context_system::instance();
 $PAGE->set_context($context);
 require_capability('moodle/course:request', $context);
 
