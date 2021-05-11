@@ -50,6 +50,9 @@ if (!has_capability('moodle/site:approvecourse', $context)) {
 
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/courserequest/pending.php'));
+$PAGE->set_pagelayout('mydashboard');
+$PAGE->set_title(get_string('coursespending'));
+$PAGE->set_heading(get_string('coursespending'));
 
 /// Process approval of a course.
 if (!empty($approve) and confirm_sesskey()) {
@@ -155,7 +158,6 @@ $pending = $DB->get_records('course_request');
 if (empty($pending)) {
     echo $OUTPUT->heading(get_string('nopendingcourses'));
 } else {
-    echo $OUTPUT->heading(get_string('coursespending'));
     $role = $DB->get_record('role', array('id' => $CFG->creatornewroleid), '*', MUST_EXIST);
     echo $OUTPUT->notification(get_string('courserequestwarning', 'core', role_get_name($role)), 'notifyproblem');
 

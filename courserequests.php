@@ -39,6 +39,9 @@ $baseurl = $CFG->wwwroot . '/local/courserequest/courserequests.php';
 $context = context_system::instance();
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/courserequest/courserequests.php'));
+$PAGE->set_pagelayout('mydashboard');
+$PAGE->set_title(get_string('courserequests', 'local_courserequest'));
+$PAGE->set_heading(get_string('courserequests', 'local_courserequest'));
 
 /// Print a list of all course requests.
 echo $OUTPUT->header();
@@ -47,7 +50,6 @@ $courserequests = $DB->get_records('courserequest', null, 'id DESC', );
 if (empty($courserequests)) {
     echo $OUTPUT->heading(get_string('nocourserequestfound', 'local_courserequest'));
 } else {
-    echo $OUTPUT->heading(get_string('courserequests', 'local_courserequest'));
 
 /// Build a table of all the requests.
     $table = new html_table();

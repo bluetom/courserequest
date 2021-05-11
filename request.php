@@ -60,7 +60,6 @@ if ($CFG->lockrequestcategory) {
     $categoryid = array_key_exists($CFG->defaultrequestcategory, $list) ? $CFG->defaultrequestcategory : key($list);
 }
 
-//$context = context_coursecat::instance($categoryid ?: $CFG->defaultrequestcategory);
 $context = \context_system::instance();
 $PAGE->set_context($context);
 require_capability('moodle/course:request', $context);
@@ -71,9 +70,8 @@ $data = course_request::prepare($data);
 $requestform = new \local_courserequest\courserequest_request_form($url);
 $requestform->set_data($data);
 
-$strtitle = get_string('courserequest');
-$PAGE->set_title($strtitle);
-$PAGE->set_heading($strtitle);
+$PAGE->set_title(get_string('courserequest'));
+$PAGE->set_heading(get_string('courserequest'));
 
 // Standard form processing if statement.
 if ($requestform->is_cancelled()){
@@ -107,9 +105,7 @@ if ($requestform->is_cancelled()){
     notice(get_string('courserequestsuccess'), $returnurl);
 }
 
-//$PAGE->navbar->add($strtitle);
 echo $OUTPUT->header();
-echo $OUTPUT->heading($strtitle);
 // Show intro.
 echo $OUTPUT->render_from_template('local_courserequest/intro', null);
 // Show the request form.
