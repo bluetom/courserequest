@@ -39,6 +39,7 @@ if ($return === 'management') {
 }
 
 $PAGE->set_url($url);
+$PAGE->set_pagelayout('mydashboard');
 
 // Check permissions.
 require_login(null, false);
@@ -106,7 +107,7 @@ if ($requestform->is_cancelled()){
     notice(get_string('courserequestsuccess'), $returnurl);
 }
 
-$PAGE->navbar->add($strtitle);
+//$PAGE->navbar->add($strtitle);
 echo $OUTPUT->header();
 echo $OUTPUT->heading($strtitle);
 // Show intro.
