@@ -90,9 +90,9 @@ if (!empty($approve) and confirm_sesskey()) {
         if (has_capability('moodle/course:update', context_course::instance($courseid))) {
             $returnurl = $baseurl."?sesskey=".sesskey();
             redirect(new moodle_url('/course/edit.php',
-                ['id' => $courseid, 'returnto' => 'url', 'returnurl' => $returnurl]));
+                ['id' => $courseid, 'returnto' => 'url', 'returnurl' => $returnurl, 'sesskey' => sesskey()]));
         } else {
-            redirect(new moodle_url('/course/view.php', ['id' => $courseid]));
+            redirect(new moodle_url('/course/view.php', ['id' => $courseid, 'sesskey' => sesskey()]));
         }
     } else {
         print_error('courseapprovedfailed');
