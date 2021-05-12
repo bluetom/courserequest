@@ -81,25 +81,12 @@ if ($requestform->is_cancelled()){
     $request = course_request::create($data);
 
     $a = new stdClass;
-    $link = "$CFG->wwwroot/local/courserequest/pending.php";
+    $a->link = "$CFG->wwwroot/local/courserequest/pending.php";
     $a->user = fullname($USER);
     $subject = get_string('courserequest');
-    $message = get_string('courserequestnotifyemail', 'local_courserequest', $a);
-    $messagehtml = get_string('courserequestnotifyemail', 'local_courserequest', $a).$link;
+    $message = get_string('courserequestnotifyemail', 'admin', $a);
     $touser = $DB->get_record('user', array('id' => 2));
-    $eventdata = new \core\message\message();
-    $eventdata->courseid          = SITEID;
-    $eventdata->component         = 'local_courserequest';
-    $eventdata->name              = 'courserequest_notification';
-    $eventdata->userfrom          = core_user::get_noreply_user();
-    $eventdata->userto            = $touser;
-    $eventdata->subject           = $subject;
-    $eventdata->fullmessage       = $message;
-    $eventdata->fullmessageformat = FORMAT_HTML;
-    $eventdata->fullmessagehtml   = $messagehtml;
-    $eventdata->smallmessage      = $subject;
-    $eventdata->notification      = 1;
-    message_send($eventdata);
+    $request->notify($touser, $USER, 'courserequested', $subject, $message);
 
     // And redirect back to the course listing (management) or dashboard (user).
     notice(get_string('courserequestsuccess'), $returnurl);
