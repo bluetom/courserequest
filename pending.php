@@ -26,8 +26,9 @@
 /**
  * Allow the administrator to look through a list of course requests and approve or reject them.
  *
- * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
- * @package course
+ * @package    local_courserequest
+ * @copyright  2021 Thomas Niedermaier, Medical University of Vienna <thomas.niedermaier@meduniwien.ac.at>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../config.php');
