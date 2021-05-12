@@ -38,21 +38,23 @@ require_once($CFG->dirroot . '/course/request_form.php');
 
 $baseurl = $CFG->wwwroot . '/local/courserequest/courserequests.php';
 $context = context_system::instance();
+
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/courserequest/courserequests.php'));
 $PAGE->set_pagelayout('mydashboard');
 $PAGE->set_title(get_string('courserequests', 'local_courserequest'));
 $PAGE->set_heading(get_string('courserequests', 'local_courserequest'));
 
-/// Print a list of all course requests.
+// Print a list of all course requests.
 echo $OUTPUT->header();
 
-$courserequests = $DB->get_records('courserequest', null, 'id DESC', );
+$courserequests = $DB->get_records('courserequest', null, 'id DESC');
+
 if (empty($courserequests)) {
     echo $OUTPUT->heading(get_string('nocourserequestfound', 'local_courserequest'));
 } else {
 
-/// Build a table of all the requests.
+// Build a table of all the requests.
     $table = new html_table();
     $table->attributes['class'] = 'pendingcourserequests generaltable';
     $table->align = array(
@@ -109,16 +111,16 @@ if (empty($courserequests)) {
         $row[] = userdate($courserequest->timestamp);
         $row[] = format_string($courserequest->actiontaken);
 
-    /// Add the row to the table.
+    // Add the row to the table.
         $table->data[] = $row;
     }
 
-/// Display the table.
+    // Display the table.
     echo html_writer::table($table);
 
 }
 
-/// Finish off the page.
+// Finish off the page.
 echo $OUTPUT->single_button($CFG->wwwroot . '/local/courserequest/pending.php',
     get_string('backtopending', 'local_courserequest'));
 echo $OUTPUT->footer();
