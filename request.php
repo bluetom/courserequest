@@ -86,7 +86,20 @@ if ($requestform->is_cancelled()){
     $subject = get_string('courserequest');
     $message = get_string('courserequestnotifyemail', 'admin', $a);
     $touser = $DB->get_record('user', array('id' => 2));
-    $request->notify($touser, $USER, 'courserequested', $subject, $message);
+
+    $eventdata = new \core\message\message();
+    $eventdata->courseid          = SITEID;
+    $eventdata->component         = 'moodle';
+    $eventdata->name              = 'courserequested';
+    $eventdata->userfrom          = $USER;
+    $eventdata->userto            = $touser;
+    $eventdata->subject           = $subject;
+    $eventdata->fullmessage       = $message;
+    $eventdata->fullmessageformat = FORMAT_PLAIN;
+    $eventdata->fullmessagehtml   = '';
+    $eventdata->smallmessage      = '';
+    $eventdata->notification      = 1;
+    message_send($eventdata);
 
     // And redirect back to the course listing (management) or dashboard (user).
     notice(get_string('courserequestsuccess'), $returnurl);
