@@ -21,7 +21,7 @@
         <FIELD NAME="importstudents" TYPE="int" LENGTH="4" NOTNULL="false" SEQUENCE="false" PREVIOUS="duplicationsemester" NEXT="importgroups"/>
         <FIELD NAME="importgroups" TYPE="int" LENGTH="4" NOTNULL="false" SEQUENCE="false" PREVIOUS="importstudents" NEXT="timestamp"/>
         <FIELD NAME="timestamp" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" PREVIOUS="importgroups" NEXT="actiontaken"/>
-        <FIELD NAME="actiontaken" TYPE="char" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="timestamp"/>
+        <FIELD NAME="actiontaken" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" PREVIOUS="timestamp"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
