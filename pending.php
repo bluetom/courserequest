@@ -66,7 +66,7 @@ if (!empty($approve) and confirm_sesskey()) {
         // Get import-values of courserequest and create medcampus-enrol instance in course if needed.
         $courserequest = $DB->get_record('courserequest', array('id' => $courserequestid),
             'importstudents, importgroups, lvnumber');
-        if ($courserequest->importstudents) {
+        if ($courserequest && $courserequest->importstudents) {
             $moduleinfo = new stdClass();
             $moduleinfo->modulename = 'medcampusenrol';
             $moduleinfo->section = 4;
