@@ -55,9 +55,9 @@ $PAGE->set_pagelayout('mydashboard');
 $PAGE->set_title(get_string('coursespending'));
 $PAGE->set_heading(get_string('coursespending'));
 
-/// Process approval of a course.
+// Process approval of a course.
 if (!empty($approve) and confirm_sesskey()) {
-    /// Load the request.
+    // Load the request.
     $course = new course_request($approve);
     $courserequestid = $DB->get_field('course_request', 'courserequestid', array('id' => $course->id));
     $courseid = $course->approve();
@@ -101,7 +101,7 @@ if (!empty($approve) and confirm_sesskey()) {
     }
 }
 
-/// Process rejection of a course.
+// Process rejection of a course.
 if (!empty($reject)) {
     // Load the request.
     $course = new course_request($reject);
@@ -112,7 +112,7 @@ if (!empty($reject)) {
     $default->reject = $course->id;
     $rejectform->set_data($default);
 
-/// Standard form processing if statement.
+    // Standard form processing if statement.
     if ($rejectform->is_cancelled()){
         redirect($baseurl);
 
@@ -120,24 +120,24 @@ if (!empty($reject)) {
 
         $courserequestid = $DB->get_field('course_request', 'courserequestid', array('id' => $course->id));
 
-        /// Reject the request
+        // Reject the request
         $course->reject($data->rejectnotice);
 
         $result = $DB->set_field('courserequest', 'actiontaken',
             get_string('reject'), array('id' => $courserequestid));
 
-        /// Redirect back to the course listing.
+        // Redirect back to the course listing.
         redirect($baseurl, get_string('courserejected'));
     }
 
-/// Display the form for giving a reason for rejecting the request.
+// Display the form for giving a reason for rejecting the request.
     echo $OUTPUT->header($rejectform->focus());
     $rejectform->display();
     echo $OUTPUT->footer();
     exit;
 }
 
-/// Process duplicate: Goto course duplicate page.
+// Process duplicate: Goto course duplicate page.
 if (!empty($duplicate)) {
     // Get the course name to duplicate for.
     $record = $DB->get_record('course_request', array('id' => $duplicate), 'fullname, courserequestid');
@@ -153,7 +153,7 @@ if (!empty($duplicate)) {
 
 }
 
-/// Print a list of all the pending requests.
+// Print a list of all the pending requests.
 echo $OUTPUT->header();
 
 $pending = $DB->get_records('course_request', null,'id DESC');
@@ -163,7 +163,7 @@ if (empty($pending)) {
     $role = $DB->get_record('role', array('id' => $CFG->creatornewroleid), '*', MUST_EXIST);
     echo $OUTPUT->notification(get_string('courserequestwarning', 'core', role_get_name($role)), 'notifyproblem');
 
-/// Build a table of all the requests.
+// Build a table of all the requests.
     $table = new html_table();
     $table->attributes['class'] = 'pendingcourserequests generaltable';
     $table->align = array(
@@ -230,26 +230,26 @@ if (empty($pending)) {
             html_writer::link(new moodle_url($baseurl, array('reject' => $course->id,
                 'sesskey' => sesskey())), get_string('reject'),
                 array('class' => 'btn btn-secondary'));
-        if ($courserequest->duplicate) {
+        if ($courserequest && $courserequest->duplicate) {
             $actionlinklist .= " ".html_writer::link(new moodle_url($baseurl, array('duplicate' => $course->id,
                 'sesskey' => sesskey())), get_string('duplicate'),
                 array('target' => '_blank', 'class' => 'btn btn-secondary'));
         }
         $row[] = $actionlinklist;
-        /// Add the row to the table.
+        // Add the row to the table.
         $table->data[] = $row;
     }
 
-/// Display the table.
+// Display the table.
     echo html_writer::table($table);
 
-/// Message about name collisions, if necessary.
+// Message about name collisions, if necessary.
     if (!empty($collision)) {
         print_string('shortnamecollisionwarning');
     }
 }
 
-/// Finish off the page.
+// Finish off the page.
 echo $OUTPUT->single_button($CFG->wwwroot . '/local/courserequest/courserequests.php',
     get_string('tocourserequests', 'local_courserequest'));
 echo $OUTPUT->footer();
