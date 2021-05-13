@@ -78,7 +78,17 @@ if ($requestform->is_cancelled()){
     redirect($returnurl);
 
 } else if ($data = $requestform->get_data()) {
-    $request = course_request::create($data);
+
+    $data->requester = $USER->id;
+    // Setting the default category if none set.
+    if (empty($data->category) || !empty($CFG->lockrequestcategory)) {
+        $data->category = $CFG->defaultrequestcategory;
+    }
+    // Summary is a required field so copy the text over.
+    $data->summary       = $data->summary_editor['text'];
+    $data->summaryformat = $data->summary_editor['format'];
+
+    $data->id = $DB->insert_record('course_request', $data);
 
     $a = new stdClass;
     $a->link = "$CFG->wwwroot/local/courserequest/pending.php";

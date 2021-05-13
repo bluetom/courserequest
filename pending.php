@@ -155,7 +155,7 @@ if (!empty($duplicate)) {
 /// Print a list of all the pending requests.
 echo $OUTPUT->header();
 
-$pending = $DB->get_records('course_request');
+$pending = $DB->get_records('course_request', null,'id DESC');
 if (empty($pending)) {
     echo $OUTPUT->heading(get_string('nopendingcourses'));
 } else {
