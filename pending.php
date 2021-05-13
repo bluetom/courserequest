@@ -79,6 +79,7 @@ if (!empty($approve) and confirm_sesskey()) {
             $moduleinfo->introeditor['format'] = 1;
             $moduleinfo->introeditor['itemid'] = 0;
             $moduleinfo->importgroups = $courserequest->importgroups;
+            $moduleinfo->groupname = '*';
             $result = create_module($moduleinfo);
             $section = $DB->get_record('course_sections', array('course' => $courseid, 'section' => 4));
             $data = new stdClass();
@@ -232,7 +233,7 @@ if (empty($pending)) {
         if ($courserequest->duplicate) {
             $actionlinklist .= " ".html_writer::link(new moodle_url($baseurl, array('duplicate' => $course->id,
                 'sesskey' => sesskey())), get_string('duplicate'),
-                array('class' => 'btn btn-secondary'));
+                array('target' => '_blank', 'class' => 'btn btn-secondary'));
         }
         $row[] = $actionlinklist;
         /// Add the row to the table.

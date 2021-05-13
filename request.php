@@ -91,10 +91,10 @@ if ($requestform->is_cancelled()){
     $data->id = $DB->insert_record('course_request', $data);
 
     $a = new stdClass;
-    $a->link = "$CFG->wwwroot/local/courserequest/pending.php";
     $a->user = fullname($USER);
+    $link = "$CFG->wwwroot/local/courserequest/pending.php";
     $subject = get_string('courserequest');
-    $message = get_string('courserequestnotifyemail', 'admin', $a);
+    $messagehtml = get_string('courserequestnotifyemail', 'local_courserequest', $a). $link;
     $touser = $DB->get_record('user', array('id' => 2));
 
     $eventdata = new \core\message\message();
@@ -104,9 +104,9 @@ if ($requestform->is_cancelled()){
     $eventdata->userfrom          = $USER;
     $eventdata->userto            = $touser;
     $eventdata->subject           = $subject;
-    $eventdata->fullmessage       = $message;
-    $eventdata->fullmessageformat = FORMAT_PLAIN;
-    $eventdata->fullmessagehtml   = '';
+    $eventdata->fullmessage       = '';
+    $eventdata->fullmessageformat = FORMAT_HTML;
+    $eventdata->fullmessagehtml   = $messagehtml;
     $eventdata->smallmessage      = '';
     $eventdata->notification      = 1;
     message_send($eventdata);
