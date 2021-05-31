@@ -51,6 +51,8 @@ $string['courserequests'] = 'Archiv Kursanträge';
 $string['backtopending'] = 'Zurück zu den aktuellen Anträgen';
 $string['tocourserequests'] = 'Zum Kursantrags-Archiv';
 $string['duplicate'] = 'Duplikat';
+$string['rejectduplicate'] = 'Der Kurs wird dupliziert.';
+
 $string['intro_intro'] = 'Bitte stellen Sie sich folgende Fragen, bevor Sie diesen Antrag ausfüllen:';
 $string['intro_line1q'] = 'Soll der Moodle-Kurs neu (leer) erstellt werden, oder möchten Sie ein Duplikat des Vorgänger-Kurses ohne Studierende?';
 $string['intro_line1a'] = 'Wenn Sie ein Duplikat wünschen dann markieren Sie bitte die entsprechende Option im Antrag. Wenn Sie kein Semester angeben duplizieren wir den jüngsten Kurs.';
