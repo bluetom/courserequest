@@ -226,14 +226,14 @@ if (empty($pending)) {
         }
         $actionlinklist = html_writer::link(new moodle_url($baseurl, array('approve' => $course->id,
             'sesskey' => sesskey())), get_string('approve'),
-                array('target' => '_blank', 'class' => 'btn btn-primary'))." ".
+                array('class' => 'btn btn-primary'))." ".
             html_writer::link(new moodle_url($baseurl, array('reject' => $course->id,
                 'sesskey' => sesskey())), get_string('reject'),
                 array('class' => 'btn btn-secondary'));
         if ($courserequest && $courserequest->duplicate) {
             $actionlinklist .= " ".html_writer::link(new moodle_url($baseurl, array('duplicate' => $course->id,
                 'sesskey' => sesskey())), get_string('duplicate'),
-                array('target' => '_blank', 'class' => 'btn btn-secondary'));
+                array('class' => 'btn btn-secondary'));
         }
         $row[] = $actionlinklist;
         // Add the row to the table.

@@ -50,7 +50,6 @@ class courserequest_request_form extends \course_request_form {
      */
     public function definition() {
 
-
         $mform = $this->_form;
 
         parent::definition();
