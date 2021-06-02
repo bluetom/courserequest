@@ -60,5 +60,6 @@ $string['intro_line2q'] = 'Unterstützt der gewünschte Moodle-Kurs eine Lehrver
 $string['intro_line2a'] = 'Dann geben Sie bitte im Feld \'LV-ID MedCampus\' die LV-ID aus Medcampus an (z.B. \'800.000\').';
 $string['intro_line3q'] = 'Möchten Sie, dass wir im gewünschten Kurs einen automatischen Import der Studierenden aus MedCampus einrichten?';
 $string['intro_line3a'] = 'Dann klicken Sie bitte die Option \'Studierenden-Import\' an. Hier können Sie auch angeben, ob die Kleingruppen importiert werden sollen.';
-$string['intro_notification'] = 'Hinweis: Formular-Felder,die mit einem Rufzeichen versehen sind, müssen ausgefüllt werden.';
+$string['intro_notification'] = 'Hinweis: Formular-Felder, die mit einem Rufzeichen versehen sind, müssen ausgefüllt werden.';
 $string['messageprovider:courserequest_notification'] = 'Benachrichtigung neuer Kursantrag';
+$string['pending'] = 'Kursanträge';

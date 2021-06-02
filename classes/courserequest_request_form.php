@@ -52,7 +52,6 @@ class courserequest_request_form extends \course_request_form {
 
 
         $mform = $this->_form;
-        $data = &$this->_customdata;
 
         parent::definition();
 

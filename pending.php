@@ -84,7 +84,7 @@ if (!empty($approve) and confirm_sesskey()) {
             $section = $DB->get_record('course_sections', array('course' => $courseid, 'section' => 4));
             $data = new stdClass();
             $data->name = "Studierenden-Import";
-            $data->visible = 0;
+            $data->visible = false;
             course_update_section($courseid, $section, $data);
         }
         $result = $DB->set_field('courserequest', 'actiontaken',

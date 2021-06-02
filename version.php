@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2021050700;
+$plugin->version = 2021050701;
 $plugin->component = 'local_courserequest';
 $plugin->release = 'v1.0';
 $plugin->requires = 2020061500;

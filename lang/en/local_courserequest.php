@@ -62,3 +62,4 @@ $string['intro_line3q'] = 'Do you like us to import the enrolled students from M
 $string['intro_line3a'] = 'Then click on \'Import students\' and if you click at \'Groups as well\' we will import the Kleingruppen as well.';
 $string['intro_notification'] = 'Notice: Fields with an exclamation mark has to be filled in.';
 $string['messageprovider:courserequest_notification'] = 'Notification new course request';
+$string['pending'] = 'Course requests';
