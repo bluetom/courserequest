@@ -140,13 +140,13 @@ if (!empty($reject)) {
 // Process duplicate: Goto course duplicate page.
 if (!empty($duplicate)) {
     // Get the course name to duplicate for.
-    $record = $DB->get_record('course_request', array('id' => $duplicate), 'fullname, courserequestid');
+    $record = $DB->get_record('course_request', array('id' => $duplicate), 'fullname, courserequestid,requester');
 
     $result = $DB->set_field('courserequest', 'actiontaken',
         get_string('duplicate'), array('id' => $record->courserequestid));
 
     $courserequest = new course_request($duplicate);
-    $touser = $DB->get_record('user', array('id' => $courserequest->properties->requester), '*', MUST_EXIST);
+    $touser = $DB->get_record('user', array('id' => $record->requester), '*', MUST_EXIST);
     $eventdata = new \core\message\message();
     $eventdata->courseid          = SITEID;
     $eventdata->component         = 'moodle';
