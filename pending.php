@@ -72,7 +72,7 @@ if (!empty($approve) and confirm_sesskey()) {
             $moduleinfo->section = 4;
             $moduleinfo->course = $courseid;
             $moduleinfo->visible = false;
-            $moduleinfo->name = $courserequest->lvnumber;
+            $moduleinfo->name = $courserequest->lvnumber ? $courserequest->lvnumber : 'MedCampus Enrol';
             $moduleinfo->lvtext = "Import MedCampus";
             $moduleinfo->lvid = 0;
             $moduleinfo->introeditor['text'] = "";
@@ -145,11 +145,25 @@ if (!empty($duplicate)) {
     $result = $DB->set_field('courserequest', 'actiontaken',
         get_string('duplicate'), array('id' => $record->courserequestid));
 
-    $course = new course_request($duplicate);
-    $course->reject(get_string('rejectduplicate', 'local_courserequest'));
+    $courserequest = new course_request($duplicate);
+    $touser = $DB->get_record('user', array('id' => $courserequest->properties->requester), '*', MUST_EXIST);
+    $eventdata = new \core\message\message();
+    $eventdata->courseid          = SITEID;
+    $eventdata->component         = 'moodle';
+    $eventdata->name              = 'courserequestrejected';
+    $eventdata->userfrom          = $USER;
+    $eventdata->userto            = $touser;
+    $eventdata->subject           = get_string('rejectduplicatesubject', 'local_courserequest');
+    $eventdata->fullmessage       = get_string('rejectduplicatemessage', 'local_courserequest');
+    $eventdata->fullmessageformat = FORMAT_PLAIN;
+    $eventdata->fullmessagehtml   = '';
+    $eventdata->smallmessage      = '';
+    $eventdata->notification      = 1;
+    message_send($eventdata);
+    $courserequest->delete();
 
     // Redirect to course duplicate.
-    redirect(new moodle_url('/search/index.php', ['areaids' => 'core_course-course', 'q' => $record->fullname, 'sesskey' => sesskey()]));
+    redirect(new moodle_url('/course/search.php', ['q' => $record->fullname, 'sesskey' => sesskey()]));
 
 }
 

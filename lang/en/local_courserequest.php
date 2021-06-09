@@ -52,6 +52,8 @@ $string['backtopending'] = 'Back to pending Course Requests';
 $string['tocourserequests'] = 'To Course Requests Archive';
 $string['duplicate'] = 'Duplication';
 $string['rejectduplicate'] = 'The course will be copied.';
+$string['rejectduplicatemessage'] = 'The request was accepted and the course will be copied.';
+$string['rejectduplicatesubject'] = 'Request to duplicate course';
 
 $string['intro_intro'] = 'Please ask yourself following questions before you start to fill in this request form:';
 $string['intro_line1q'] = 'Do you like us to create a new (empty) course or shall we copy an existing course?';
