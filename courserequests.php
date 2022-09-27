@@ -36,6 +36,8 @@ require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/request_form.php');
 
+$all = optional_param("all", "", PARAM_TEXT);
+
 $baseurl = $CFG->wwwroot . '/local/courserequest/courserequests.php';
 $context = context_system::instance();
 
@@ -45,16 +47,32 @@ $PAGE->set_pagelayout('mydashboard');
 $PAGE->set_title(get_string('courserequests', 'local_courserequest'));
 $PAGE->set_heading(get_string('courserequests', 'local_courserequest'));
 
-// Print a list of all course requests.
 echo $OUTPUT->header();
 
-$courserequests = $DB->get_records('courserequest', null, 'id DESC');
+echo $OUTPUT->single_button($CFG->wwwroot . '/local/courserequest/pending.php',
+    get_string('backtopending', 'local_courserequest'));
+
+// Print a list of all course requests if param all is given.
+if (!$all) {
+    $courserequests = $DB->get_records('courserequest', null, 'id DESC', '*', 0, 12);
+} else {
+    $courserequests = $DB->get_records('courserequest', null, 'id DESC');
+}
+
 
 if (empty($courserequests)) {
     echo $OUTPUT->heading(get_string('nocourserequestfound', 'local_courserequest'));
 } else {
+    echo "&nbsp;";
+    if (!$all) {
+        $allurl = new moodle_url('/local/courserequest/courserequests.php', array("all" => "yes"));
+        echo \html_writer::link($allurl, "Show all requests");
+    } else {
+        $lastrequestsurl = new moodle_url('/local/courserequest/courserequests.php');
+        echo \html_writer::link($lastrequestsurl, "Show last 12 requests");
+    }
 
-// Build a table of all the requests.
+    // Build a table of all the requests.
     $table = new html_table();
     $table->attributes['class'] = 'pendingcourserequests generaltable';
     $table->align = array(
@@ -121,6 +139,4 @@ if (empty($courserequests)) {
 }
 
 // Finish off the page.
-echo $OUTPUT->single_button($CFG->wwwroot . '/local/courserequest/pending.php',
-    get_string('backtopending', 'local_courserequest'));
 echo $OUTPUT->footer();
